@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veja a Verdade ❤️</title>  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Outfit:wght@300;600&display=swap" rel="stylesheet">  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1a1a1a, #000);
+      font-family: 'Outfit', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px;
+      max-width: 700px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(255, 46, 99, 0.3);
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #ff2e63;
+    }
+
+    /* CARTA */
+    .envelope {
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    .letter {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease;
+      margin-top: 20px;
+    }
+
+    .letter.open {
+      max-height: 500px;
+    }
+
+    .poem {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      line-height: 1.8;
+      color: #ddd;
+      white-space: pre-line;
+      opacity: 0;
+      transition: opacity 2s;
+    }
+
+    .letter.open .poem {
+      opacity: 1;
+    }
+
+    .btn {
+      margin-top: 25px;
+      padding: 12px 25px;
+      border-radius: 30px;
+      border: none;
+      background: #ff2e63;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #ff2e63;
+    }
+
+  </style></head>
+<body><div class="container">
+  <h1>Veja a verdade ❤️</h1>  <p>Clica na carta...</p>  <div class="envelope" onclick="abrirCarta()">
+    💌
+  </div>  <div id="carta" class="letter">
+    <div class="poem">
+Ariane...No meio de tantas pessoas no mundo, foi você que apareceu pra mim. Não foi por acaso, foi destino fazendo o que sabe fazer.
+
+Você, com seu jeitinho, com seu sorriso, com esse cabelo cacheado lindo que eu não canso de admirar.
+
+Baixinha, mas com um espaço gigante no meu coração.
+
+E mesmo que exista distância, mesmo que a cidade não seja a mesma, isso nunca foi capaz de diminuir o que eu sinto.
+
+Porque quando é de verdade, não importa quantos quilômetros existem, o que importa é a vontade de estar junto.
+
+E eu quero.
+
+Quero fazer dar certo, quero te fazer sorrir, quero estar com você independente de qualquer coisa.
+
+Porque você, Ariane... virou a minha certeza em meio a tudo.
+
+E a verdade é simples:
+
+Eu te amo ❤️ </div>
+
+  </div><button class="btn" onclick="voltar()">Voltar</button>
+
+</div><script>
+  function abrirCarta() {
+    document.getElementById('carta').classList.toggle('open');
+  }
+
+  function voltar() {
+    window.location.href = "index.html";
+  }
+</script></body>
+</html>

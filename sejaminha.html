@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seja minha ❤️</title>  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800&display=swap" rel="stylesheet">  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Outfit', sans-serif; }
+
+    body {
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: radial-gradient(circle at top, #1a1a1a, #000);
+      overflow:hidden;
+      color:white;
+      position:relative;
+    }
+
+    /* fundo animado MAIS INSANO */
+    .bg {
+      position:absolute;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      z-index:0;
+      background: radial-gradient(circle at center, #1a1a1a, #000);
+    }
+
+    .bg::before {
+      content:"";
+      position:absolute;
+      width:600px;
+      height:600px;
+      background:#ff2e63;
+      filter:blur(200px);
+      opacity:0.4;
+      top:20%;
+      left:30%;
+      animation: glowMove 8s infinite alternate;
+    }
+
+    .bg::after {
+      content:"";
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:#ff7aa2;
+      filter:blur(180px);
+      opacity:0.3;
+      bottom:10%;
+      right:20%;
+      animation: glowMove2 10s infinite alternate;
+    }
+
+    @keyframes glowMove {
+      0% { transform: translate(-50px, -50px); }
+      100% { transform: translate(100px, 100px); }
+    }
+
+    @keyframes glowMove2 {
+      0% { transform: translate(50px, 50px); }
+      100% { transform: translate(-100px, -100px); }
+    }
+
+    .bg span {
+      position:absolute;
+      display:block;
+      color:#ff2e63;
+      opacity:0.25;
+      animation: float 8s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity:0; }
+      50% { opacity:0.4; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity:0; }
+    }
+
+    .bg span {
+      position:absolute;
+      display:block;
+      color:#ff2e63;
+      opacity:0.2;
+      animation: float 10s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); }
+      100% { transform: translateY(-10vh) scale(1.5); }
+    }
+
+    .container {
+      z-index:1;
+      text-align:center;
+      padding:40px;
+      border-radius:25px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 40px rgba(255, 46, 99, 0.3);
+    }
+
+    h1 {
+      font-size:32px;
+      transition:0.3s;
+      margin-bottom:30px;
+    }
+
+    .buttons {
+      display:flex;
+      gap:15px;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+
+    button {
+      padding:14px 28px;
+      border-radius:999px;
+      border:none;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .sim {
+      background: linear-gradient(135deg, #ff2e63, #ff7aa2);
+      color:white;
+      box-shadow:0 0 20px #ff2e63;
+    }
+
+    .nao {
+      background:transparent;
+      border:2px solid #ff2e63;
+      color:#ff2e63;
+      position:relative;
+    }
+
+    .heart {
+      position:absolute;
+      font-size:20px;
+      animation: explode 1s forwards;
+    }
+
+    @keyframes explode {
+      to {
+        transform: translate(var(--x), var(--y)) scale(2);
+        opacity:0;
+      }
+    }
+
+  </style></head>
+<body><div class="bg">
+  <span style="left:10%; font-size:20px; animation-delay:0s;">❤️</span>
+  <span style="left:30%; font-size:25px; animation-delay:2s;">❤️</span>
+  <span style="left:50%; font-size:15px; animation-delay:4s;">❤️</span>
+  <span style="left:70%; font-size:30px; animation-delay:1s;">❤️</span>
+  <span style="left:90%; font-size:18px; animation-delay:3s;">❤️</span>
+</div><div class="container">
+  <h1 id="texto">Você aceita ser minha pra sempre? ❤️</h1>  <div class="buttons">
+    <button class="sim" id="sim">SIM 💖</button>
+    <button class="nao" id="nao">NÃO 😈</button>
+  </div>
+</div><audio id="noSound" src="no.mp3"></audio>
+
+<script>
+  const btnNao = document.getElementById('nao');
+  const btnSim = document.getElementById('sim');
+  const texto = document.getElementById('texto');
+  const somNao = document.getElementById('noSound');
+
+  let tamanhoTexto = 32;
+  let tamanhoSim = 18;
+  let tamanhoNao = 18;
+
+  btnNao.addEventListener('click', () => {
+    // som
+    somNao.currentTime = 0;
+    somNao.play();
+
+    // vibração
+    if (navigator.vibrate) {
+      navigator.vibrate(100);
+    }
+
+    // mover botão
+    const x = (Math.random() - 0.5) * 150;
+    const y = (Math.random() - 0.5) * 80;
+
+    btnNao.style.transform = `translate(${x}px, ${y}px)`;
+
+    // crescer texto
+    tamanhoTexto += 4;
+    texto.style.fontSize = tamanhoTexto + 'px';
+
+    // crescer botão sim
+    tamanhoSim += 4;
+    btnSim.style.fontSize = tamanhoSim + 'px';
+
+    // diminuir botão não
+    tamanhoNao -= 2;
+    if (tamanhoNao < 8) {
+      btnNao.style.display = 'none';
+    } else {
+      btnNao.style.fontSize = tamanhoNao + 'px';
+    }
+  });
+
+  btnSim.addEventListener('click', () => {
+    for (let i = 0; i < 40; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = '❤️';
+
+      heart.style.left = '50%';
+      heart.style.top = '50%';
+
+      const x = (Math.random() - 0.5) * 800 + 'px';
+      const y = (Math.random() - 0.5) * 800 + 'px';
+
+      heart.style.setProperty('--x', x);
+      heart.style.setProperty('--y', y);
+
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1000);
+    }
+
+    setTimeout(() => {
+      window.location.href = "https://wa.me/5511996724785?text=" + encodeURIComponent("sim meu amor, eu aceito ser sua para sempre!! ❤️");
+    }, 1200);
+  });
+</script></body>
+</html>
